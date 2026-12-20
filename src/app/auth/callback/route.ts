@@ -1,0 +1,14 @@
+import { NextResponse, type NextRequest } from "next/server";
+import { supabaseServer } from "@/lib/supabase/server";
+
+export async function GET(req: NextRequest) {
+  const url = req.nextUrl;
+  const code = url.searchParams.get("code");
+  const next = url.searchParams.get("next") ?? "/dashboard";
+  const safe = next.startsWith("/") && !next.startsWith("//") ? next : "/dashboard";
+  if (code) {
+    const { error } = await (await supabaseServer()).auth.exchangeCodeForSession(code);
+    if (!error) return NextResponse.redirect(new URL(safe, url.origin));
+  }
+  return NextResponse.redirect(new URL("/login?error=link", url.origin));
+}

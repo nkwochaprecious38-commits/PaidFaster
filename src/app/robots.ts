@@ -1,0 +1,4 @@
+import type { MetadataRoute } from "next";
+export default function robots(): MetadataRoute.Robots {
+  return { rules: { userAgent: "*", allow: "/", disallow: ["/dashboard", "/customers", "/invoices", "/payments", "/collections", "/insights", "/analytics", "/notifications", "/settings", "/billing", "/api"] } };
+}

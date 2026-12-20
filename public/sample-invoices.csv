@@ -1,0 +1,4 @@
+customer_name,customer_email,invoice_number,amount,issue_date,due_date
+Northwind Traders,ap@northwind.example,INV-1001,"1,250.00",2026-05-01,2026-05-31
+Northwind Traders,ap@northwind.example,INV-1002,480.50,2026-06-10,2026-07-10
+Globex Corporation,billing@globex.example,INV-2001,9800.00,2026-04-15,2026-05-15
