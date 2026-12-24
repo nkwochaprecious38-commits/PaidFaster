@@ -6,6 +6,7 @@ const root = path.dirname(fileURLToPath(import.meta.url));
 const nextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
+  images: { unoptimized: true }, // static logo files are served as-is; no dependency on a server-side image optimizer
   webpack: (config) => { config.resolve.alias["@"] = path.join(root, "src"); return config; },
 };
 export default nextConfig;
